@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Code D'If builds custom business software with maintained AI agents built in." />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Code D'If — Software Built With Agents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Code D'If home">
+      <span class="brand-mark">D</span>
+      <span>Code D'If</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#model">Model</a>
+      <a href="examples.html">Examples</a>
+      <a href="mailto:dave@codedif.com?subject=Project%20inquiry%20for%20Code%20D'If">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section-band hero-band" data-header-theme="light">
+      <div class="hero shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Custom software + maintained AI agents</div>
+          <h1>Custom software with an AI agent built in.</h1>
+          <p class="hero-lede">Code D'If builds practical business systems — dashboards, workflows, portals, automations — and pairs them with an agent that helps operate the work.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="mailto:dave@codedif.com?subject=Project%20inquiry%20for%20Code%20D'If">Start with a workflow</a>
+            <a class="button secondary" href="examples.html">View examples</a>
+          </div>
+        </div>
+
+        <div class="product-card" aria-label="Product and agent preview">
+          <div class="card-topbar"><span></span><span></span><span></span><strong>agent.system</strong></div>
+          <div class="agent-summary">
+            <div>
+              <small>Today</small>
+              <strong>27 tasks moved forward</strong>
+            </div>
+            <span class="status-pill">Agent online</span>
+          </div>
+          <div class="task-list">
+            <div class="task done"><span></span><div><b>Customer intake reviewed</b><small>Agent drafted response for approval</small></div></div>
+            <div class="task active"><span></span><div><b>Enrollment workflow updated</b><small>Software changed, agent instructions synced</small></div></div>
+            <div class="task"><span></span><div><b>Owner decision required</b><small>Escalated before taking action</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="model" class="section-band model-band" data-header-theme="dark">
+      <div class="shell section-intro">
+        <p class="kicker">The model</p>
+        <h2>Build once. Operate continuously.</h2>
+      </div>
+      <div class="shell model-grid">
+        <article>
+          <span class="number">01</span>
+          <h2>Build the system</h2>
+          <p>Custom software shaped around the way your business actually works.</p>
+        </article>
+        <article>
+          <span class="number">02</span>
+          <h2>Add the agent</h2>
+          <p>A named AI agent that can monitor, draft, triage, research, and escalate.</p>
+        </article>
+        <article>
+          <span class="number">03</span>
+          <h2>Maintain both</h2>
+          <p>The software and agent keep improving as the business changes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-band proof-band" data-header-theme="light">
+      <div class="shell split-proof">
+        <div>
+          <p class="kicker">Why it exists</p>
+          <h2>For owners who have outgrown generic tools.</h2>
+        </div>
+        <p>Off-the-shelf software can get you started. Custom systems create leverage. Code D'If builds the system, connects the data, and gives it an agent that can help keep work moving.</p>
+      </div>
+    </section>
+
+    <section class="section-band examples-band" data-header-theme="dark">
+      <div class="shell examples-preview">
+        <div class="section-heading">
+          <p class="kicker">Examples</p>
+          <h2>Real systems. Named agents.</h2>
+          <a href="examples.html">See all examples →</a>
+        </div>
+        <div class="example-cards">
+          <a class="example-card" href="examples.html#maestro">
+            <span>Lighthouse</span>
+            <h3>SSCC enrollment software</h3>
+            <p>Paired with Maestro to support registration, operations, and system upkeep.</p>
+          </a>
+          <a class="example-card" href="examples.html#marguerite">
+            <span>Les Boyer Sisters</span>
+            <h3>Artist web presence</h3>
+            <p>Paired with Marguerite for scoped content, updates, and approvals.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band cta-band" data-header-theme="light">
+      <div class="shell final-cta">
+        <h2>Show me the workflow you want to stop doing by hand.</h2>
+        <a class="button primary" href="mailto:dave@codedif.com?subject=Project%20inquiry%20for%20Code%20D'If">dave@codedif.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <span>© <span id="year">2026</span> Code D'If</span>
+    <span>Custom software with maintained AI agents.</span>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const header = document.querySelector('.site-header');
+    const themedSections = Array.from(document.querySelectorAll('[data-header-theme]'));
+
+    function updateHeaderTheme() {
+      if (!header || !themedSections.length) return;
+      const probeY = Math.min(window.innerHeight - 1, header.getBoundingClientRect().bottom + 8);
+      const active = themedSections.find(section => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= probeY && rect.bottom > probeY;
+      });
+      const theme = active?.dataset.headerTheme || 'light';
+      header.classList.toggle('on-dark', theme === 'dark');
+      header.classList.toggle('on-light', theme !== 'dark');
+    }
+
+    updateHeaderTheme();
+    window.addEventListener('scroll', updateHeaderTheme, { passive: true });
+    window.addEventListener('resize', updateHeaderTheme);
+  </script>
+</body>
+</html>
